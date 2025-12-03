@@ -5,18 +5,18 @@
 
 import { Suspense } from 'react';
 import { PokemonCard } from '@/components/PokemonCard';
+import { PokemonSearch } from '@/components/PokemonSearch';
 import { fetchPokemonList } from '@/lib/api';
 
 /**
  * The main page component that renders the Pokémon Explorer interface
- * @returns {JSX.Element} The rendered home page with Pokémon grid
+ * @returns {JSX.Element} The rendered home page with Pokémon grid and search
  */
 export default async function Home() {
-  // Fetch the first 20 Pokémon from the PokeAPI
-  const pokemonList = await fetchPokemonList(20, 0);
+  // Fetch the initial 20 Pokémon from the PokeAPI for server-side rendering
+  const initialData = await fetchPokemonList(20, 0);
 
   return (
-    // Main container with responsive padding and dark mode support
     <main className="min-h-screen bg-white py-12 px-4 dark:bg-black sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Page header section */}
@@ -29,36 +29,38 @@ export default async function Home() {
           </p>
         </div>
 
-        {/* Pokémon grid with Suspense for loading states */}
-        <Suspense
-          fallback={
-            // Loading skeleton while data is being fetched
-            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {/* Create 20 placeholder cards */}
-              {[...Array(20)].map((_, i) => (
-                <div
-                  key={i}
-                  className="h-64 animate-pulse rounded-lg bg-gray-200 dark:bg-gray-800"
-                  aria-hidden="true"
-                />
+        {/* Search Component */}
+        <div className="mt-8">
+          <PokemonSearch />
+        </div>
+
+        {/* Initial Pokémon Grid */}
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold mb-6">Featured Pokémon</h2>
+          <Suspense
+            fallback={
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {[...Array(20)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-64 animate-pulse rounded-lg bg-gray-200 dark:bg-gray-800"
+                    aria-hidden="true"
+                  />
+                ))}
+              </div>
+            }
+          >
+            <div
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+              role="grid"
+              aria-label="List of featured Pokémon"
+            >
+              {initialData.results.map((pokemon) => (
+                <PokemonCard key={pokemon.name} pokemon={pokemon} />
               ))}
             </div>
-          }
-        >
-          {/* Actual Pokémon grid */}
-          <div
-            className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-            role="grid"
-            aria-label="List of Pokémon"
-          >
-            {pokemonList.results.map((pokemon) => (
-              <PokemonCard
-                key={pokemon.name}
-                pokemon={pokemon}
-              />
-            ))}
-          </div>
-        </Suspense>
+          </Suspense>
+        </div>
       </div>
     </main>
   );
