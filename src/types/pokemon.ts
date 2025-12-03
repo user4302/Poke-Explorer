@@ -7,16 +7,21 @@
  * @property {number} count - Total number of Pokémon available
  * @property {string | null} next - URL for the next page of results, or null if this is the last page
  * @property {string | null} previous - URL for the previous page of results, or null if this is the first page
- * @property {Array<{name: string, url: string}>} results - Array of Pokémon with their names and detail URLs
+ * @property {Array<PokemonListItem>} results - Array of Pokémon with their names and detail URLs
  */
 export interface PokemonListResponse {
     count: number;
     next: string | null;
     previous: string | null;
-    results: {
-        name: string;
-        url: string;
-    }[];
+    results: PokemonListItem[];
+}
+
+/**
+ * Type for a single Pokémon in the list
+ */
+export interface PokemonListItem {
+    name: string;
+    url: string;
 }
 
 /**

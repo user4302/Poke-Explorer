@@ -1,7 +1,17 @@
 /**
  * API utility functions for interacting with the PokeAPI
  */
-import { PokemonListResponse, PokemonDetails } from '@/types/pokemon';
+import type { PokemonDetails } from '@/types/pokemon';
+
+export interface PokemonListResponse {
+    count: number;
+    next: string | null;
+    previous: string | null;
+    results: Array<{
+        name: string;
+        url: string;
+    }>;
+}
 
 /**
  * Fetches a paginated list of Pokémon from the PokeAPI
@@ -11,11 +21,20 @@ import { PokemonListResponse, PokemonDetails } from '@/types/pokemon';
  * @throws Error if the API request fails
  */
 export async function fetchPokemonList(limit = 20, offset = 0): Promise<PokemonListResponse> {
-    const res = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
-    if (!res.ok) {
-        throw new Error('Failed to fetch Pokémon list');
+    try {
+        const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Failed to fetch Pokémon list: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error('Error fetching Pokémon list:', error);
+        throw error;
     }
-    return res.json();
 }
 
 /**

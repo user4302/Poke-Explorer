@@ -1,26 +1,29 @@
 /**
- * Home page component that displays a grid of Pokémon cards
- * This is a Server Component that fetches the initial list of Pokémon
+ * Home page component that displays a grid of Pokémon cards with infinite scrolling.
+ * This is a Server Component that provides the initial layout and search functionality.
+ * 
+ * The page features:
+ * - A search component for filtering Pokémon by name
+ * - Infinite scrolling to load more Pokémon as the user scrolls down
+ * - Loading states and error boundaries
+ * - Server-side rendering for better initial load performance
  */
 
 import { Suspense } from 'react';
-import { PokemonCard } from '@/components/PokemonCard';
 import { PokemonSearch } from '@/components/PokemonSearch';
-import { fetchPokemonList } from '@/lib/api';
+import { InfinitePokemonList } from '@/components/InfinitePokemonList';
 
 /**
- * The main page component that renders the Pokémon Explorer interface
- * @returns {JSX.Element} The rendered home page with Pokémon grid and search
+ * The main page component that renders the Pokémon Explorer interface.
+ * 
+ * @returns {JSX.Element} The rendered home page with infinite scrolling Pokémon grid and search
  */
-export default async function Home() {
-  // Fetch the initial 20 Pokémon from the PokeAPI for server-side rendering
-  const initialData = await fetchPokemonList(20, 0);
-
+export default function Home() {
   return (
     <main className="min-h-screen bg-white py-12 px-4 dark:bg-black sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Page header section */}
-        <div className="text-center">
+        <div className="text-center" role="banner">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl md:text-6xl">
             Pokémon Explorer
           </h1>
@@ -30,16 +33,21 @@ export default async function Home() {
         </div>
 
         {/* Search Component */}
-        <div className="mt-8">
+        <div className="mt-8" role="search">
           <PokemonSearch />
         </div>
 
-        {/* Initial Pokémon Grid */}
-        <div className="mt-12">
-          <h2 className="text-2xl font-bold mb-6">Featured Pokémon</h2>
+        {/* Infinite Scroll Pokémon List */}
+        <div className="mt-12" role="region" aria-label="Pokémon List">
+          <h2 className="text-2xl font-bold mb-6">Pokémon</h2>
           <Suspense
             fallback={
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+              // Loading skeleton while data is being fetched
+              <div
+                className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+                aria-busy="true"
+                aria-live="polite"
+              >
                 {[...Array(20)].map((_, i) => (
                   <div
                     key={i}
@@ -50,15 +58,7 @@ export default async function Home() {
               </div>
             }
           >
-            <div
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-              role="grid"
-              aria-label="List of featured Pokémon"
-            >
-              {initialData.results.map((pokemon) => (
-                <PokemonCard key={pokemon.name} pokemon={pokemon} />
-              ))}
-            </div>
+            <InfinitePokemonList />
           </Suspense>
         </div>
       </div>
