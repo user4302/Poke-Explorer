@@ -238,10 +238,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Contact / Author 👋
 
-- **Author**: Your Name
-- **Email**: your.email@example.com
-- **GitHub**: [@your-username](https://github.com/your-username)
-- **Project Link**: [https://github.com/your-username/poke-explorer](https://github.com/your-username/poke-explorer)
+- **GitHub**: [@user4302](https://gitlab.com/user4302)
+- **Project Link**: https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer
 
 ## Acknowledgments 🙏
 

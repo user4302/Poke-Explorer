@@ -103,7 +103,7 @@ No breaking changes - this is the initial release.
 ## Support
 
 For help with upgrading or reporting issues:
-- Check the [GitHub Issues](https://github.com/your-username/poke-explorer/issues)
+- Check the [GitHub Issues](https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer/issues)
 - Review the [Documentation](README.md)
 - Contact the maintainers
 
