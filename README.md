@@ -1,42 +1,58 @@
-# Pokémon Explorer
+# Pokémon Explorer 🎮
 
-A modern Next.js application for exploring Pokémon with real-time search and infinite scroll functionality.
+A modern, responsive web application built with Next.js 16 that allows users to explore the complete Pokédex with infinite scrolling, real-time search, and detailed Pokémon information.
 
-## ✨ Features
+![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Next.js](https://img.shields.io/badge/Next.js-16.0.6-black.svg)
+![React](https://img.shields.io/badge/React-19.2.0-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)
 
-- 🔍 Real-time search with debounced input
-- ♾️ Infinite scroll for seamless browsing
-- 🎨 Responsive design for all devices
-- 🌓 Dark mode support
-- ⚡ Optimized performance with React Query
-- 🎯 Type-safe with TypeScript
-- ♿ Accessible UI components
+## Features ✨
 
-## 🚀 Getting Started
+- **🔍 Real-time Search**: Instantly search through the complete Pokédex with debounced input
+- **♾️ Infinite Scrolling**: Seamlessly browse through hundreds of Pokémon with automatic loading
+- **📱 Responsive Design**: Optimized experience for desktop, tablet, and mobile devices
+- **🌙 Dark Mode Support**: Built-in dark/light theme compatibility
+- **⚡ Performance Optimized**: Server-side rendering and intelligent caching with React Query
+- **🎨 Beautiful UI**: Modern design with Tailwind CSS and smooth animations
+- **📊 Detailed Views**: Comprehensive Pokémon information including stats, types, and measurements
+- **♿ Accessible**: Full ARIA support and keyboard navigation
 
-### Prerequisites
+## Tech Stack / Built With 🛠️
 
-- Node.js 18.0.0 or later
-- npm or yarn
+- **Framework**: [Next.js 16](https://nextjs.org/) - React framework with App Router
+- **Language**: [TypeScript](https://www.typescriptlang.org/) - Type-safe development
+- **UI Library**: [React 19](https://react.dev/) - Modern React with latest features
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) - Utility-first CSS framework
+- **Data Fetching**: [@tanstack/react-query](https://tanstack.com/query/latest) - Powerful server state management
+- **API**: [PokeAPI](https://pokeapi.co/) - Comprehensive Pokémon data API
+- **Fonts**: [Geist](https://vercel.com/font/geist) - Modern font family
 
-### Installation
+## Prerequisites
 
-1. Clone the repository
+- Node.js 18.x or higher
+- npm, yarn, or pnpm package manager
+- Git (for cloning)
+
+## Installation 📥
+
+1. **Clone the repository**
    ```bash
-   git clone https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer.git
-   cd pokemon-explorer
+   git clone https://github.com/your-username/poke-explorer.git
+   cd poke-explorer
    ```
 
-2. Install dependencies
+2. **Install dependencies**
    ```bash
    npm install
    # or
-   yarn
+   yarn install
    # or
    pnpm install
    ```
 
-3. Start the development server
+3. **Run the development server**
    ```bash
    npm run dev
    # or
@@ -45,62 +61,196 @@ A modern Next.js application for exploring Pokémon with real-time search and in
    pnpm dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
+4. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000) to see the application.
 
-## 🛠️ Tech Stack
+## Usage / Quick Start ⚡
 
-- [Next.js](https://nextjs.org/) - React framework
-- [TypeScript](https://www.typescriptlang.org/) - Type checking
-- [TanStack Query](https://tanstack.com/query) - Data fetching and state management
-- [Tailwind CSS](https://tailwindcss.com/) - Styling
-- [PokeAPI](https://pokeapi.co/) - Pokémon data
+### Basic Navigation
+- **Home Page**: Browse the complete Pokémon list with infinite scrolling
+- **Search**: Use the search bar to filter Pokémon by name in real-time
+- **Details**: Click any Pokémon card to view detailed information
 
-## 📂 Project Structure
+### Search Features
+- Type in the search bar to instantly filter results
+- Search is case-insensitive and works with partial names
+- Results update automatically as you type with debouncing
+- Clear the search using the × button
+
+### Pokémon Details
+- View comprehensive stats including HP, Attack, Defense, and more
+- See Pokémon types, height, and weight
+- Navigate back to the list using the "← Back to Pokédex" link
+
+## Project Structure 📂
 
 ```
-src/
-├── app/                  # App router
-│   ├── layout.tsx        # Root layout
-│   ├── page.tsx          # Home page
-│   └── pokemon/[name]/   # Dynamic route for Pokémon details
-├── components/           # Reusable components
-│   ├── PokemonCard.tsx   # Pokémon card component
-│   ├── PokemonSearch.tsx # Search component
-│   └── InfinitePokemonList.tsx # Infinite scroll list
-├── hooks/                # Custom hooks
-│   └── useDebouncedValue.ts # Debounce hook
-├── lib/                  # Utility functions
-│   └── api.ts            # API client
-└── types/                # TypeScript types
-    └── pokemon.ts        # Pokémon type definitions
+poke-explorer/
+├── public/                 # Static assets and images
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx      # Root layout with providers
+│   │   ├── page.tsx        # Home page with infinite scroll
+│   │   ├── providers.tsx   # React Query provider setup
+│   │   └── pokemon/
+│   │       └── [name]/
+│   │           └── page.tsx # Dynamic Pokémon detail pages
+│   ├── components/
+│   │   ├── InfinitePokemonList.tsx  # Infinite scroll implementation
+│   │   ├── PokemonCard.tsx          # Individual Pokémon card component
+│   │   └── PokemonSearch.tsx        # Search functionality
+│   ├── hooks/
+│   │   └── useDebouncedValue.ts     # Custom debouncing hook
+│   ├── lib/
+│   │   └── api.ts                   # API utility functions
+│   └── types/
+│       └── pokemon.ts               # TypeScript type definitions
+├── .gitignore            # Git ignore file
+├── README.md             # This documentation
+├── package.json          # Dependencies and scripts
+├── next.config.ts        # Next.js configuration
+├── tailwind.config.ts    # Tailwind CSS configuration
+└── tsconfig.json         # TypeScript configuration
 ```
 
-## 📝 Documentation
+## Configuration 🔧
 
-### Hooks
+### Environment Variables
+No environment variables are required for this project as it uses the public PokeAPI.
 
-- [useDebouncedValue](cci:1://file:///d:/Projects/Web/NextJS/poke-view/src/hooks/useDebouncedValue.ts:2:0-44:1) - Custom hook for debouncing input values
+### Next.js Configuration
+The `next.config.ts` file includes:
+- Image domain configuration for external Pokémon images
+- Optimized build settings
 
-### Components
+### Tailwind CSS Configuration
+- Dark mode support enabled
+- Custom theme configuration
+- Responsive breakpoints configured
 
-- [PokemonSearch](cci:1://file:///d:/Projects/Web/NextJS/poke-view/src/components/PokemonSearch.tsx:9:0-131:1) - Search input with debounced filtering
-- [PokemonCard](cci:1://file:///d:/Projects/Web/NextJS/poke-view/src/components/PokemonCard.tsx:25:0-68:1) - Card component for displaying Pokémon information
-- [InfinitePokemonList](cci:1://file:///d:/Projects/Web/NextJS/poke-view/src/components/InfinitePokemonList.tsx:10:0-147:1) - Infinite scroll list of Pokémon
+## Development / Running Locally 🏗️
 
-## 🤝 Contributing
+### Development Server
+```bash
+npm run dev
+```
+Starts the development server with hot reload at `http://localhost:3000`
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### Linting
+```bash
+npm run lint
+```
+Runs ESLint to check code quality and style
 
-## 📄 License
+### Building for Production
+```bash
+npm run build
+```
+Creates an optimized production build in the `.next` folder
+
+### Production Server
+```bash
+npm start
+```
+Starts the production server (requires build first)
+
+## Testing 🧪
+
+Currently, this project does not include automated tests. To add testing:
+
+1. Install testing dependencies:
+   ```bash
+   npm install --save-dev jest @testing-library/react @testing-library/jest-dom
+   ```
+
+2. Create test files in `__tests__` directories
+
+3. Add test scripts to `package.json`
+
+## Building for Production 🏭
+
+1. **Create production build**
+   ```bash
+   npm run build
+   ```
+
+2. **Start production server**
+   ```bash
+   npm start
+   ```
+
+3. **Static export (optional)**
+   ```bash
+   npm run build
+   npm run export  # If configured for static export
+   ```
+
+The build output will be in the `.next` directory and is optimized for production deployment.
+
+## Deployment 🚀
+
+### Vercel (Recommended)
+1. Push your code to GitHub
+2. Connect your repository to [Vercel](https://vercel.com)
+3. Vercel will automatically build and deploy your app
+
+### Other Platforms
+- **Netlify**: Connect your Git repository and configure build settings
+- **AWS Amplify**: Use the AWS Amplify console for React app deployment
+- **Docker**: Create a Dockerfile for containerized deployment
+
+### Build Configuration
+Ensure your deployment platform supports:
+- Node.js 18.x or higher
+- Next.js 16 build process
+- Static asset serving from the `public` directory
+
+## Contributing 🤝
+
+We welcome contributions! Please follow these steps:
+
+1. **Fork the repository**
+2. **Create a feature branch**
+   ```bash
+   git checkout -b feature/amazing-feature
+   ```
+3. **Make your changes**
+4. **Add tests if applicable**
+5. **Commit your changes**
+   ```bash
+   git commit -m 'Add some amazing feature'
+   ```
+6. **Push to the branch**
+   ```bash
+   git push origin feature/amazing-feature
+   ```
+7. **Open a Pull Request**
+
+### Code Style
+- Use TypeScript for all new code
+- Follow existing code formatting and naming conventions
+- Add comments for complex logic
+- Ensure accessibility (ARIA labels, keyboard navigation)
+
+## License 📄
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Contact / Author 👋
 
-- [PokeAPI](https://pokeapi.co/) for the Pokémon data
-- [Next.js](https://nextjs.org/) for the awesome framework
-- [Netlify](https://netlify.com/) for deployment
+- **Author**: Your Name
+- **Email**: your.email@example.com
+- **GitHub**: [@your-username](https://github.com/your-username)
+- **Project Link**: [https://github.com/your-username/poke-explorer](https://github.com/your-username/poke-explorer)
+
+## Acknowledgments 🙏
+
+- [PokeAPI](https://pokeapi.co/) for providing the comprehensive Pokémon data API
+- [Pokémon Company](https://www.pokemon.com/) for the amazing Pokémon franchise
+- [Next.js Team](https://nextjs.org/) for the excellent React framework
+- [Tailwind CSS](https://tailwindcss.com/) for the utility-first CSS framework
+- All contributors and users of this project
 
 ---
 
-Made with ❤️
+**Built with ❤️ using Next.js and React**
