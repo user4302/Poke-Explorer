@@ -1,180 +1,128 @@
-# Security Policy
+# Security Policy 🛡️
 
-## Supported Versions
+This document outlines the security policy for Pokémon Explorer.
+
+## Supported Versions 📋
+
+The following versions of Pokémon Explorer are currently supported with security updates:
 
 | Version | Supported          |
 |---------|--------------------|
-| 0.1.x   | ✅ Current version |
-| < 0.1.0 | ❌ Unsupported     |
+| 0.1.x   | ✅ Yes             |
+| < 0.1.0 | ❌ No              |
 
-## Reporting a Vulnerability
+## Reporting a Vulnerability 🚨
 
-### Security Team
-- **Email**: security@example.com
-- **Response Time**: Within 48 hours
-- **PGP Key**: Available upon request
+If you discover a security vulnerability, please report it responsibly.
 
 ### How to Report
 
-**Do not open a public issue for security vulnerabilities.**
+**For any security concerns, please open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer/-/issues**
 
-1. **Email the Security Team**
-   - Send detailed information to security@example.com
-   - Include "Security Vulnerability" in the subject line
-   - Provide as much detail as possible
+Please include as much information as possible:
+- Description of the vulnerability
+- Steps to reproduce the issue
+- Potential impact assessment
+- Any suggested fixes (if applicable)
 
-2. **What to Include**
-   - Description of the vulnerability
-   - Steps to reproduce
-   - Potential impact
-   - Proof of concept (if safe to share)
-   - Your contact information
+### What to Expect
 
-3. **Response Process**
-   - We'll acknowledge receipt within 48 hours
-   - We'll investigate and validate the report
-   - We'll provide updates on our progress
-   - We'll coordinate disclosure timeline
+1. **Acknowledgment**: We will acknowledge receipt of your report within 48 hours
+2. **Assessment**: We will assess the vulnerability and determine its severity
+3. **Resolution**: We will work on a fix and release it in a timely manner
+4. **Disclosure**: We will coordinate disclosure with you if needed
 
-### Disclosure Policy
+### Response Time
 
-We follow responsible disclosure principles:
+- **Critical**: 48 hours response, 7 days fix
+- **High**: 72 hours response, 14 days fix  
+- **Medium**: 1 week response, 30 days fix
+- **Low**: 2 weeks response, 60 days fix
 
-1. **Assessment Period**: 7-14 days to assess and fix
-2. **Public Disclosure**: After fix is deployed or with reporter consent
-3. **Credit**: We'll credit reporters (with permission)
-4. **Bounty**: Currently no bounty program, but we recognize contributions
-
-## Security Best Practices
+## Security Best Practices 🔒
 
 ### For Users
+
 - Keep your dependencies updated
-- Use HTTPS in production
+- Use HTTPS in production environments
 - Monitor for security advisories
-- Review dependency trees regularly
+- Review access permissions regularly
 
 ### For Developers
-- Review code for security issues
-- Use dependency scanning tools
+
 - Follow secure coding practices
-- Test for common vulnerabilities
+- Validate all user inputs
+- Use HTTPS for all external API calls
+- Implement proper error handling
+- Keep dependencies updated
+- Review code for security issues
 
-## Common Security Considerations
+## Known Security Considerations ⚠️
 
-### API Security
-- All API calls are made to PokeAPI (external service)
-- No sensitive data is stored locally
-- Rate limiting handled by PokeAPI
-- No authentication required
+### External Dependencies
+
+This project uses the following external services:
+- **PokeAPI**: Public Pokémon data API (https://pokeapi.co/)
+- **CDN Images**: Pokémon images from GitHub CDN
+
+### Data Handling
+
+- No user data is collected or stored
+- No authentication or personal information required
+- All API calls are made to public endpoints
+- No sensitive information is processed
 
 ### Client-Side Security
-- No sensitive data in localStorage
+
+- Input validation for search queries
+- Safe image loading with Next.js Image component
 - XSS protection through React's built-in safeguards
-- CSP headers recommended for production
-- Input sanitization for user inputs
+- Content Security Policy headers in production
 
-### Dependencies
-- Regular security audits of dependencies
-- Automated dependency updates
-- Vulnerability scanning in CI/CD
-- Minimal dependency footprint
+## Security Updates 🔄
 
-## Vulnerability Types We Care About
+### How We Handle Security
 
-### High Priority
-- Remote code execution
-- Data exposure
-- Authentication bypass
-- Cross-site scripting (XSS)
-
-### Medium Priority
-- CSRF vulnerabilities
-- Information disclosure
-- Denial of service
-- Injection attacks
-
-### Low Priority
-- Missing security headers
-- Outdated dependencies (non-critical)
-- Configuration issues
-- Documentation security issues
-
-## Security Features
-
-### Built-in Protections
-- React's XSS protection
-- Next.js security headers
-- TypeScript type safety
-- Input validation
-
-### Recommended Production Setup
-```bash
-# Enable security headers in next.config.ts
-const nextConfig = {
-  async headers() {
-    return [
-      {
-        source: '/(.*)',
-        headers: [
-          {
-            key: 'X-Frame-Options',
-            value: 'DENY',
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-          {
-            key: 'Referrer-Policy',
-            value: 'origin-when-cross-origin',
-          },
-        ],
-      },
-    ];
-  },
-};
-```
-
-## Security Updates
-
-### How We Handle Updates
-- Monitor security advisories
-- Test updates thoroughly
-- Release security patches promptly
-- Communicate changes clearly
+1. **Monitoring**: We monitor for security vulnerabilities in dependencies
+2. **Testing**: Security testing is part of our development process
+3. **Updates**: Security updates are prioritized and released promptly
+4. **Communication**: Security issues are communicated transparently
 
 ### Update Process
-1. Vulnerability identified
-2. Fix developed and tested
-3. Security release created
-4. Users notified
-5. Documentation updated
 
-## Contact Information
+1. Vulnerability is identified and assessed
+2. Fix is developed and tested
+3. Security update is released
+4. Documentation is updated
+5. Users are notified of the update
 
-### Security Team
-- **Email**: security@example.com
-- **PGP**: Available on request
-- **Response Time**: 48 hours
+## Responsible Disclosure Policy 📋
 
-### General Inquiries
-- **GitHub Issues**: Non-security issues
-- **Email**: hello@example.com
-- **Discord**: Community support
+### Guidelines
 
-## Legal
+- Report vulnerabilities privately through GitLab Issues
+- Do not disclose vulnerabilities publicly until fixed
+- Provide sufficient time for us to address the issue
+- Do not exploit the vulnerability for malicious purposes
+- Do not violate privacy or destroy data
 
-### Responsible Disclosure
-This policy is designed to encourage responsible disclosure of security vulnerabilities. We will not take legal action against researchers who:
+### Recognition
 
-1. Follow this disclosure policy
-2. Do not exploit vulnerabilities
-3. Report in good faith
-4. Do not damage systems or data
+Security researchers who follow responsible disclosure will be:
+- Acknowledged in our security updates
+- Recognized in our project documentation
+- Invited to contribute to our security processes
 
-### Disclaimer
-We make every effort to maintain security but cannot guarantee absolute security. This policy may change over time.
+## Contact Information 📧
+
+**For security-related matters, please open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer/-/issues**
+
+Do not report security vulnerabilities through:
+- Email
+- Direct messaging
+- Public forums
+- Social media
 
 ---
 
-**Thank you for helping keep Pokémon Explorer secure!** 🛡️
+Thank you for helping keep Pokémon Explorer secure! 🙏

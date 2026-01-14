@@ -39,7 +39,7 @@ A modern, responsive web application built with Next.js 16 that allows users to 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/poke-explorer.git
+   git clone https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer.git
    cd poke-explorer
    ```
 
@@ -236,10 +236,9 @@ We welcome contributions! Please follow these steps:
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Contact / Author 👋
+## Support & Contact 👋
 
-- **GitHub**: [@user4302](https://gitlab.com/user4302)
-- **Project Link**: https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer
+For any questions, bug reports, feature requests, or security concerns, please open an issue on GitLab: https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer/-/issues. No email or direct messaging support is available.
 
 ## Acknowledgments 🙏
 

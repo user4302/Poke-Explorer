@@ -7,106 +7,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned
-- Advanced filtering by Pokémon type
-- Favorite Pokémon functionality
-- Comparison tool for multiple Pokémon
-- Evolution chain display
-- Move sets and abilities
-- Enhanced search with multiple criteria
+### Added
+- Initial project setup with Next.js 16 and React 19
+- Infinite scrolling Pokémon list with React Query
+- Real-time search functionality with debouncing
+- Responsive design with Tailwind CSS 4
+- Dark mode support
+- Individual Pokémon detail pages
+- Comprehensive TypeScript type definitions
+- Accessibility features (ARIA labels, keyboard navigation)
+- Loading states and error handling
+- Modern UI with hover effects and animations
+
+### Features
+- **Core**: Complete Pokédex browsing with infinite scroll
+- **Search**: Real-time filtering with debounced input
+- **Details**: Detailed Pokémon information pages with stats
+- **UI**: Responsive, accessible, and modern interface
+- **Performance**: Optimized with server-side rendering and caching
+
+### Technical
+- Next.js 16 with App Router
+- React 19 with latest features
+- TypeScript 5.x for type safety
+- Tailwind CSS 4 for styling
+- @tanstack/react-query for data fetching
+- Integration with PokeAPI
 
 ## [0.1.0] - 2025-01-14
 
 ### Added
-- **Initial Release** 🎉
-- Complete Pokédex browsing with infinite scrolling
-- Real-time search functionality with debouncing
-- Detailed Pokémon information pages
-- Responsive design for all screen sizes
-- Dark mode support
-- TypeScript implementation throughout
-- React Query for efficient data fetching and caching
-- Tailwind CSS for modern styling
-- Accessibility features (ARIA labels, keyboard navigation)
-- Loading states and error handling
-- Pokemon card components with hover effects
-- Dynamic routing for individual Pokemon pages
-- Comprehensive Pokemon stats display
-- Type badges and visual indicators
-- Height and weight information display
-
-### Technical Features
-- Next.js 16 with App Router
-- React 19 with latest features
-- Server-side rendering for optimal performance
-- Client-side state management with React Query
-- Custom debouncing hook for search optimization
-- Intersection Observer for infinite scrolling
-- Image optimization with Next.js Image component
-- TypeScript type definitions for PokeAPI responses
-- Modern ES2022+ JavaScript features
-
-### Performance
-- Optimized bundle size
-- Efficient caching strategies
-- Lazy loading for images
-- Minimal API calls through intelligent caching
-- Smooth animations and transitions
-
-### Accessibility
-- Full ARIA support
-- Semantic HTML structure
-- Keyboard navigation
-- Screen reader compatibility
-- Focus management
-- High contrast support
-
-### Documentation
-- Comprehensive README with setup instructions
-- Contributing guidelines
-- Code comments and documentation
-- Component documentation with JSDoc
+- Initial release of Pokémon Explorer
+- Complete project structure and setup
+- Integration with PokeAPI
+- Basic Pokémon list and detail views
+- Search functionality
+- Responsive design implementation
+- Documentation and README
 
 ---
 
 ## Version History
 
-### Future Roadmap
-- **v0.2.0**: Enhanced filtering and favorites
-- **v0.3.0**: Social features and sharing
-- **v1.0.0**: Stable production release with full feature set
+- **0.1.0** - Initial release with core functionality
+- Future versions will follow semantic versioning
 
 ---
 
-## How to Update
-
-To update to the latest version:
-
-```bash
-# Using npm
-npm update
-
-# Using yarn
-yarn upgrade
-
-# Using pnpm
-pnpm update
-```
-
-Always check the [Migration Guide](#migration-guides) section for any breaking changes.
-
-## Migration Guides
-
-### From 0.0.x to 0.1.0
-No breaking changes - this is the initial release.
-
-## Support
-
-For help with upgrading or reporting issues:
-- Check the [GitHub Issues](https://gitlab.com/user4302_Projects/coding/next-js/poke-explorer/issues)
-- Review the [Documentation](README.md)
-- Contact the maintainers
-
----
-
-**Note**: This project follows [Semantic Versioning](https://semver.org/). Major version changes indicate breaking changes, minor versions add functionality, and patch versions fix bugs.
+*Note: This changelog will be updated as new features and improvements are added to the project.*
